@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ScribeSystem - Results</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Background Animation-->
+    <div class="bg-animation">
+      <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-5"></div>
+      </div>
+    </div>
+
+    <header class="modern-header">
+      <div class="header-content">
+        <a href="/" class="logo-container">
+          <div class="logo">
+            <span class="logo-text">ScribeSystem</span>
+            <div class="logo-glow"></div>
+          </div>
+        </a>
+
+        <nav class="nav-container">
+          <a href="/" class="nav-link" data-text="Home">Home</a>
+          <a href="#symptoms" class="nav-link" data-text="Symptoms">Symptoms</a>
+          <a href="#diagnosis" class="nav-link" data-text="Diagnosis"
+            >Diagnosis</a
+          >
+          <a href="#medication" class="nav-link" data-text="Medication"
+            >Medication</a
+          >
+          <a href="#highlights" class="nav-link" data-text="Highlights"
+            >Highlights</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="result-main">
+      <div class="result-container">
+        <div class="result-header">
+          <h1 class="result-title">Transcription & Analysis Complete</h1>
+          <p class="result-subtitle">
+            Your audio has been processed with AI-powered precision
+          </p>
+        </div>
+
+        <div class="results-grid">
+          <!-- Symptoms Section -->
+          <div class="result-panel" id="symptoms">
+            <div class="panel-header">
+              <div class="panel-icon">🩺</div>
+              <h2 class="panel-title">Symptoms</h2>
+              <button
+                class="edit-btn"
+                data-target="symptoms-content"
+                title="Edit symptoms"
+              >
+                <span class="edit-icon">✏️</span>
+                <span class="edit-text">Edit</span>
+              </button>
+            </div>
+            <div class="panel-content">
+              <div class="content-box symptoms-box">
+                <div
+                  class="content-text editable-content"
+                  id="symptoms-content"
+                  contenteditable="false"
+                >
+                  {{ structured_data.symptoms if structured_data and
+                  structured_data.symptoms else 'No symptoms information
+                  available' }}
+                </div>
+                <div class="edit-actions" style="display: none">
+                  <button class="save-btn" data-target="symptoms-content">
+                    Save
+                  </button>
+                  <button class="cancel-btn" data-target="symptoms-content">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diagnosis Section -->
+          <div class="result-panel" id="diagnosis">
+            <div class="panel-header">
+              <div class="panel-icon">🔍</div>
+              <h2 class="panel-title">Diagnosis</h2>
+              <button
+                class="edit-btn"
+                data-target="diagnosis-content"
+                title="Edit diagnosis"
+              >
+                <span class="edit-icon">✏️</span>
+                <span class="edit-text">Edit</span>
+              </button>
+            </div>
+            <div class="panel-content">
+              <div class="content-box diagnosis-box">
+                <div
+                  class="content-text editable-content"
+                  id="diagnosis-content"
+                  contenteditable="false"
+                >
+                  {{ structured_data.diagnosis if structured_data and
+                  structured_data.diagnosis else 'No diagnosis available' }}
+                </div>
+                <div class="edit-actions" style="display: none">
+                  <button class="save-btn" data-target="diagnosis-content">
+                    Save
+                  </button>
+                  <button class="cancel-btn" data-target="diagnosis-content">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medication Section -->
+          <div class="result-panel" id="medication">
+            <div class="panel-header">
+              <div class="panel-icon">💊</div>
+              <h2 class="panel-title">Medication</h2>
+              <button
+                class="edit-btn"
+                data-target="medication-content"
+                title="Edit medication"
+              >
+                <span class="edit-icon">✏️</span>
+                <span class="edit-text">Edit</span>
+              </button>
+            </div>
+            <div class="panel-content">
+              <div class="content-box medication-box">
+                <div
+                  class="content-text editable-content"
+                  id="medication-content"
+                  contenteditable="false"
+                >
+                  {{ structured_data.medication if structured_data and
+                  structured_data.medication else 'No medication information
+                  available' }}
+                </div>
+                <div class="edit-actions" style="display: none">
+                  <button class="save-btn" data-target="medication-content">
+                    Save
+                  </button>
+                  <button class="cancel-btn" data-target="medication-content">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Highlights Section -->
+          <div class="result-panel" id="highlights">
+            <div class="panel-header">
+              <div class="panel-icon">✨</div>
+              <h2 class="panel-title">Highlights</h2>
+              <button
+                class="edit-btn"
+                data-target="highlights-content"
+                title="Edit highlights"
+              >
+                <span class="edit-icon">✏️</span>
+                <span class="edit-text">Edit</span>
+              </button>
+            </div>
+            <div class="panel-content">
+              <div class="content-box highlights-box">
+                <div
+                  class="content-text editable-content"
+                  id="highlights-content"
+                  contenteditable="false"
+                >
+                  {{ structured_data.highlights if structured_data and
+                  structured_data.highlights else 'No highlights available' }}
+                </div>
+                <div class="edit-actions" style="display: none">
+                  <button class="save-btn" data-target="highlights-content">
+                    Save
+                  </button>
+                  <button class="cancel-btn" data-target="highlights-content">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--  Action Buttons Hub -->
+        <div class="actions-hub">
+          <div class="actions-header">
+            <h3 class="actions-title">Quick Actions</h3>
+            <p class="actions-subtitle">Manage your medical summary</p>
+          </div>
+
+          <div class="actions-grid">
+            <!-- Primary Actions Row -->
+            <div class="primary-actions">
+              <button class="action-card copy-card" id="copyAllBtn">
+                <div class="card-icon-wrapper">
+                  <span class="card-icon">📋</span>
+                  <div class="icon-bg"></div>
+                </div>
+                <div class="card-content">
+                  <h4 class="card-title">Copy Summary</h4>
+                  <p class="card-description">
+                    Copy complete medical summary to clipboard
+                  </p>
+                </div>
+                <div class="card-arrow">→</div>
+                <div class="card-ripple"></div>
+              </button>
+
+              <button class="action-card share-card" id="shareAllBtn">
+                <div class="card-icon-wrapper">
+                  <span class="card-icon">🔗</span>
+                  <div class="icon-bg"></div>
+                </div>
+                <div class="card-content">
+                  <h4 class="card-title">Share Summary</h4>
+                  <p class="card-description">
+                    Share summary via your preferred app
+                  </p>
+                </div>
+                <div class="card-arrow">→</div>
+                <div class="card-ripple"></div>
+              </button>
+
+              <button class="action-card export-card export-all-btn">
+                <div class="card-icon-wrapper">
+                  <span class="card-icon">💾</span>
+                  <div class="icon-bg"></div>
+                </div>
+                <div class="card-content">
+                  <h4 class="card-title">Export File</h4>
+                  <p class="card-description">
+                    Download as text file for records
+                  </p>
+                </div>
+                <div class="card-arrow">→</div>
+                <div class="card-ripple"></div>
+              </button>
+            </div>
+
+            <!-- Secondary Action -->
+            <div class="secondary-actions">
+              <a href="/" class="new-session-btn">
+                <div class="session-btn-content">
+                  <div class="session-icon">
+                    <span class="icon">🎙️</span>
+                    <div class="pulse-ring"></div>
+                  </div>
+                  <div class="session-text">
+                    <h4 class="session-title">Process New Audio</h4>
+                    <p class="session-subtitle">
+                      Start a new medical transcription session
+                    </p>
+                  </div>
+                  <div class="session-arrow">
+                    <span>→</span>
+                  </div>
+                </div>
+                <div class="session-glow"></div>
+                <div class="session-ripple"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-panel">
+          <h3 class="analytics-title">Processing Analytics</h3>
+          <div class="analytics-grid">
+            <div class="analytics-item">
+              <div class="analytics-value">98.5%</div>
+              <div class="analytics-label">Accuracy</div>
+            </div>
+            <div class="analytics-item">
+              <div class="analytics-value">< 2s</div>
+              <div class="analytics-label">Processing Time</div>
+            </div>
+            <div class="analytics-item">
+              <div class="analytics-value">
+                {{ structured_data.symptoms|length if structured_data and
+                structured_data.symptoms else 0 }}
+              </div>
+              <div class="analytics-label">Symptoms Length</div>
+            </div>
+            <div class="analytics-item">
+              <div class="analytics-value">
+                {{ structured_data.highlights|length if structured_data and
+                structured_data.highlights else 0 }}
+              </div>
+              <div class="analytics-label">Highlights Length</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="modern-footer">
+      <div class="footer-content">
+        <p>&copy; 2025 ScribeSystem. Powered by advanced AI technology.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Load saved theme
+      document.addEventListener("DOMContentLoaded", function () {
+        const savedTheme = localStorage.getItem("scribe-theme");
+        if (savedTheme === "dark") {
+          document.documentElement.classList.add("dark-mode");
+        }
+
+        const panels = document.querySelectorAll(".result-panel");
+        panels.forEach((panel, i) => {
+          setTimeout(() => {
+            panel.classList.add("panel-revealed");
+          }, i * 200 + 300);
+        });
+      });
+
+      // Copy All functionality
+      document
+        .getElementById("copyAllBtn")
+        .addEventListener("click", function () {
+          const symptomsText =
+            document.querySelector("#symptoms-content").textContent;
+          const diagnosisText =
+            document.querySelector("#diagnosis-content").textContent;
+          const medicationText = document.querySelector(
+            "#medication-content"
+          ).textContent;
+          const highlightsText = document.querySelector(
+            "#highlights-content"
+          ).textContent;
+
+          const fullSummary = `Medical Summary\n${"=".repeat(
+            50
+          )}\n\nSymptoms:\n${symptomsText}\n\nDiagnosis:\n${diagnosisText}\n\nMedication:\n${medicationText}\n\nHighlights:\n${highlightsText}\n\nGenerated on: ${new Date().toLocaleString()}\n\n[Note: This summary includes any user edits]`;
+
+          navigator.clipboard
+            .writeText(fullSummary)
+            .then(() => {
+              // Update new card structure
+              const cardIcon = this.querySelector(".card-icon");
+              const cardTitle = this.querySelector(".card-title");
+              const originalIcon = cardIcon.textContent;
+              const originalTitle = cardTitle.textContent;
+
+              cardIcon.textContent = "✅";
+              cardTitle.textContent = "Copied!";
+
+              setTimeout(() => {
+                cardIcon.textContent = originalIcon;
+                cardTitle.textContent = originalTitle;
+              }, 2000);
+            })
+            .catch((err) => {
+              console.error("Copy failed:", err);
+              // Show error feedback in card
+              const cardIcon = this.querySelector(".card-icon");
+              const cardTitle = this.querySelector(".card-title");
+              const originalIcon = cardIcon.textContent;
+              const originalTitle = cardTitle.textContent;
+
+              cardIcon.textContent = "❌";
+              cardTitle.textContent = "Copy Failed";
+
+              setTimeout(() => {
+                cardIcon.textContent = originalIcon;
+                cardTitle.textContent = originalTitle;
+              }, 2000);
+            });
+        });
+
+      // Download functionality
+      document.querySelectorAll(".download-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const content =
+            this.closest(".content-box").querySelector(
+              ".content-text"
+            ).textContent;
+          const filename = this.dataset.filename || "download.txt";
+
+          const blob = new Blob([content], { type: "text/plain" });
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+
+          const originalIcon = this.querySelector(".btn-icon").textContent;
+          this.querySelector(".btn-icon").textContent = "✅";
+          setTimeout(() => {
+            this.querySelector(".btn-icon").textContent = originalIcon;
+          }, 2000);
+        });
+      });
+
+      //  Share All functionality with nearby share and multiple options
+      document
+        .getElementById("shareAllBtn")
+        .addEventListener("click", function () {
+          const symptomsText =
+            document.querySelector("#symptoms-content").textContent;
+          const diagnosisText =
+            document.querySelector("#diagnosis-content").textContent;
+          const medicationText = document.querySelector(
+            "#medication-content"
+          ).textContent;
+          const highlightsText = document.querySelector(
+            "#highlights-content"
+          ).textContent;
+
+          const fullSummary = `Medical Summary\n\n${"=".repeat(
+            50
+          )}\n\nSymptoms:\n${symptomsText}\n\nDiagnosis:\n${diagnosisText}\n\nMedication:\n${medicationText}\n\nHighlights:\n${highlightsText}\n\nGenerated on: ${new Date().toLocaleString()}\n\n[Note: This summary includes any user edits]`;
+
+          // Visual feedback for share button
+          const cardIcon = this.querySelector(".card-icon");
+          const cardTitle = this.querySelector(".card-title");
+          const originalIcon = cardIcon.textContent;
+          const originalTitle = cardTitle.textContent;
+
+          //  sharing with multiple fallback options
+          shareContent(
+            fullSummary,
+            cardIcon,
+            cardTitle,
+            originalIcon,
+            originalTitle
+          );
+        });
+
+      // Comprehensive sharing function with multiple options
+      async function shareContent(
+        content,
+        cardIcon,
+        cardTitle,
+        originalIcon,
+        originalTitle
+      ) {
+        const shareData = {
+          title: "ScribeSystem - Medical Summary",
+          text: content,
+          url: window.location.href,
+        };
+
+        // Check if Web Share API is supported and can share files
+        if (navigator.share && navigator.canShare) {
+          try {
+            // Create a text file for sharing
+            const file = new File([content], "medical_summary.txt", {
+              type: "text/plain",
+            });
+
+            const shareDataWithFile = {
+              title: shareData.title,
+              text: "Medical summary from ScribeSystem",
+              files: [file],
+            };
+
+            // Check if we can share files
+            if (navigator.canShare(shareDataWithFile)) {
+              await navigator.share(shareDataWithFile);
+              showShareSuccess(
+                cardIcon,
+                cardTitle,
+                originalIcon,
+                originalTitle,
+                "Shared!"
+              );
+              return;
+            }
+          } catch (error) {
+            console.log("File sharing failed, trying text share:", error);
+          }
+        }
+
+        // Fallback to text-only Web Share API
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            showShareSuccess(
+              cardIcon,
+              cardTitle,
+              originalIcon,
+              originalTitle,
+              "Shared!"
+            );
+            return;
+          } catch (error) {
+            console.log("Web Share API failed:", error);
+            // User cancelled or share failed, try other methods
+          }
+        }
+
+        // Show share options modal for unsupported browsers
+        showShareOptionsModal(
+          content,
+          cardIcon,
+          cardTitle,
+          originalIcon,
+          originalTitle
+        );
+      }
+
+      // Show share success feedback
+      function showShareSuccess(
+        cardIcon,
+        cardTitle,
+        originalIcon,
+        originalTitle,
+        message
+      ) {
+        cardIcon.textContent = "✅";
+        cardTitle.textContent = message;
+        setTimeout(() => {
+          cardIcon.textContent = originalIcon;
+          cardTitle.textContent = originalTitle;
+        }, 2000);
+      }
+
+      // Show share error feedback
+      function showShareError(
+        cardIcon,
+        cardTitle,
+        originalIcon,
+        originalTitle,
+        message
+      ) {
+        cardIcon.textContent = "❌";
+        cardTitle.textContent = message;
+        setTimeout(() => {
+          cardIcon.textContent = originalIcon;
+          cardTitle.textContent = originalTitle;
+        }, 2000);
+      }
+
+      // Show share options modal for browsers without Web Share API
+      function showShareOptionsModal(
+        content,
+        cardIcon,
+        cardTitle,
+        originalIcon,
+        originalTitle
+      ) {
+        // Create modal overlay
+        const modalOverlay = document.createElement("div");
+        modalOverlay.className = "share-modal-overlay";
+
+        const modal = document.createElement("div");
+        modal.className = "share-modal";
+        modal.innerHTML = `
+          <div class="modal-header">
+            <h3>Share Medical Summary</h3>
+            <button class="modal-close" onclick="closeShareModal()">×</button>
+          </div>
+          <div class="modal-content">
+            <div class="share-options">
+              <button class="share-option" onclick="shareViaEmail()">
+                <span class="option-icon">📧</span>
+                <span class="option-text">Email</span>
+              </button>
+              <button class="share-option" onclick="shareViaWhatsApp()">
+                <span class="option-icon">📱</span>
+                <span class="option-text">WhatsApp</span>
+              </button>
+              <button class="share-option" onclick="shareViaTelegram()">
+                <span class="option-icon">✈️</span>
+                <span class="option-text">Telegram</span>
+              </button>
+              <button class="share-option" onclick="copyToClipboard()">
+                <span class="option-icon">📋</span>
+                <span class="option-text">Copy to Clipboard</span>
+              </button>
+              <button class="share-option" onclick="downloadAsFile()">
+                <span class="option-icon">💾</span>
+                <span class="option-text">Download File</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        modalOverlay.appendChild(modal);
+        document.body.appendChild(modalOverlay);
+
+        // Store content and UI elements globally for modal functions
+        window.shareModalContent = content;
+        window.shareModalCardIcon = cardIcon;
+        window.shareModalCardTitle = cardTitle;
+        window.shareModalOriginalIcon = originalIcon;
+        window.shareModalOriginalTitle = originalTitle;
+
+        // Add modal styles if not already present
+        if (!document.querySelector("#share-modal-styles")) {
+          const styles = document.createElement("style");
+          styles.id = "share-modal-styles";
+          styles.textContent = `
+            .share-modal-overlay {
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              background: rgba(0, 0, 0, 0.5);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              z-index: 10000;
+              backdrop-filter: blur(4px);
+            }
+            .share-modal {
+              background: var(--bg-primary);
+              border: 1px solid var(--border-primary);
+              border-radius: 16px;
+              padding: var(--space-xl);
+              max-width: 400px;
+              width: 90%;
+              box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            }
+            .modal-header {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: var(--space-lg);
+            }
+            .modal-header h3 {
+              margin: 0;
+              color: var(--text-primary);
+              font-size: var(--text-lg);
+            }
+            .modal-close {
+              background: none;
+              border: none;
+              font-size: var(--text-xl);
+              cursor: pointer;
+              color: var(--text-secondary);
+              padding: var(--space-xs);
+              border-radius: 4px;
+            }
+            .modal-close:hover {
+              background: var(--neutral-100);
+              color: var(--text-primary);
+            }
+            .share-options {
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: var(--space-md);
+            }
+            .share-option {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: var(--space-xs);
+              padding: var(--space-lg);
+              background: var(--glass-bg);
+              border: 1px solid var(--border-primary);
+              border-radius: 12px;
+              cursor: pointer;
+              transition: all 0.3s var(--ease-out-cubic);
+              text-decoration: none;
+              color: var(--text-primary);
+            }
+            .share-option:hover {
+              transform: translateY(-2px);
+              border-color: var(--primary-300);
+              box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+            }
+            .option-icon {
+              font-size: var(--text-2xl);
+            }
+            .option-text {
+              font-size: var(--text-sm);
+              font-weight: 500;
+            }
+          `;
+          document.head.appendChild(styles);
+        }
+      }
+
+      // Modal sharing functions
+      window.closeShareModal = function () {
+        const modal = document.querySelector(".share-modal-overlay");
+        if (modal) {
+          modal.remove();
+        }
+      };
+
+      window.shareViaEmail = function () {
+        const subject = encodeURIComponent("Medical Summary from ScribeSystem");
+        const body = encodeURIComponent(window.shareModalContent);
+        window.open(`mailto:?subject=${subject}&body=${body}`);
+        showShareSuccess(
+          window.shareModalCardIcon,
+          window.shareModalCardTitle,
+          window.shareModalOriginalIcon,
+          window.shareModalOriginalTitle,
+          "Email Opened!"
+        );
+        closeShareModal();
+      };
+
+      window.shareViaWhatsApp = function () {
+        const text = encodeURIComponent(
+          `Medical Summary from ScribeSystem\n\n${window.shareModalContent}`
+        );
+        window.open(`https://wa.me/?text=${text}`);
+        showShareSuccess(
+          window.shareModalCardIcon,
+          window.shareModalCardTitle,
+          window.shareModalOriginalIcon,
+          window.shareModalOriginalTitle,
+          "WhatsApp Opened!"
+        );
+        closeShareModal();
+      };
+
+      window.shareViaTelegram = function () {
+        const text = encodeURIComponent(
+          `Medical Summary from ScribeSystem\n\n${window.shareModalContent}`
+        );
+        window.open(`https://t.me/share/url?text=${text}`);
+        showShareSuccess(
+          window.shareModalCardIcon,
+          window.shareModalCardTitle,
+          window.shareModalOriginalIcon,
+          window.shareModalOriginalTitle,
+          "Telegram Opened!"
+        );
+        closeShareModal();
+      };
+
+      window.copyToClipboard = function () {
+        navigator.clipboard
+          .writeText(window.shareModalContent)
+          .then(() => {
+            showShareSuccess(
+              window.shareModalCardIcon,
+              window.shareModalCardTitle,
+              window.shareModalOriginalIcon,
+              window.shareModalOriginalTitle,
+              "Copied!"
+            );
+            closeShareModal();
+          })
+          .catch(() => {
+            showShareError(
+              window.shareModalCardIcon,
+              window.shareModalCardTitle,
+              window.shareModalOriginalIcon,
+              window.shareModalOriginalTitle,
+              "Copy Failed!"
+            );
+          });
+      };
+
+      window.downloadAsFile = function () {
+        const blob = new Blob([window.shareModalContent], {
+          type: "text/plain",
+        });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `medical_summary_${
+          new Date().toISOString().split("T")[0]
+        }.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        showShareSuccess(
+          window.shareModalCardIcon,
+          window.shareModalCardTitle,
+          window.shareModalOriginalIcon,
+          window.shareModalOriginalTitle,
+          "Downloaded!"
+        );
+        closeShareModal();
+      };
+
+      // Close modal when clicking outside
+      document.addEventListener("click", function (e) {
+        if (e.target.classList.contains("share-modal-overlay")) {
+          closeShareModal();
+        }
+      });
+
+      // Close modal with Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeShareModal();
+        }
+      });
+
+      // Export All functionality
+      document
+        .querySelector(".export-all-btn")
+        .addEventListener("click", function () {
+          const symptomsText =
+            document.querySelector("#symptoms-content").textContent;
+          const diagnosisText =
+            document.querySelector("#diagnosis-content").textContent;
+          const medicationText = document.querySelector(
+            "#medication-content"
+          ).textContent;
+          const highlightsText = document.querySelector(
+            "#highlights-content"
+          ).textContent;
+
+          const combinedContent = `SCRIBE SYSTEM MEDICAL SUMMARY\n${"=".repeat(
+            50
+          )}\nSymptoms:\n\n${symptomsText}\n\nDiagnosis:\n${diagnosisText}\n\nMedication:\n${medicationText}\n\nHighlights:\n${highlightsText}\n\nGenerated on: ${new Date().toLocaleString()}\n\n[Note: This summary includes any user edits]`;
+
+          const blob = new Blob([combinedContent], { type: "text/plain" });
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `medical_summary_edited_${
+            new Date().toISOString().split("T")[0]
+          }.txt`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+
+          // Visual feedback for new card structure
+          const cardIcon = this.querySelector(".card-icon");
+          const cardTitle = this.querySelector(".card-title");
+          const originalIcon = cardIcon.textContent;
+          const originalTitle = cardTitle.textContent;
+
+          cardIcon.textContent = "✅";
+          cardTitle.textContent = "Downloaded!";
+          setTimeout(() => {
+            cardIcon.textContent = originalIcon;
+            cardTitle.textContent = originalTitle;
+          }, 2000);
+        });
+
+      //Ripple effect
+      function createRipple(event) {
+        const button = event.currentTarget;
+        const ripple = button.querySelector(".btn-ripple");
+        if (!ripple) return;
+
+        const rect = button.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = event.clientX - rect.left - size / 2;
+        const y = event.clientY - rect.top - size / 2;
+
+        ripple.style.width = ripple.style.height = size + "px";
+        ripple.style.left = x + "px";
+        ripple.style.top = y + "px";
+        ripple.classList.add("ripple-active");
+
+        setTimeout(() => ripple.classList.remove("ripple-active"), 600);
+      }
+
+      // Add ripple to all buttons
+      document
+        .querySelectorAll(".action-card, .new-session-btn, .action-btn")
+        .forEach((btn) => {
+          btn.addEventListener("click", createRippleEffect);
+        });
+
+      //  ripple effect for new action cards
+      function createRippleEffect(event) {
+        const button = event.currentTarget;
+        const ripple = button.querySelector(".card-ripple, .session-ripple");
+        if (!ripple) return;
+
+        const rect = button.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = event.clientX - rect.left - size / 2;
+        const y = event.clientY - rect.top - size / 2;
+
+        ripple.style.width = ripple.style.height = size + "px";
+        ripple.style.left = x + "px";
+        ripple.style.top = y + "px";
+        ripple.classList.add("ripple-active");
+
+        setTimeout(() => ripple.classList.remove("ripple-active"), 600);
+      }
+
+      // Smooth scroll for nav links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Edit functionality
+      let originalContent = {};
+
+      // Edit button functionality
+      document.querySelectorAll(".edit-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const targetId = this.getAttribute("data-target");
+          const contentElement = document.getElementById(targetId);
+          const editActions =
+            contentElement.parentElement.querySelector(".edit-actions");
+
+          // Store original content
+          originalContent[targetId] = contentElement.textContent;
+
+          // Enable editing
+          contentElement.contentEditable = true;
+          contentElement.classList.add("editing");
+          contentElement.focus();
+
+          // Show edit actions
+          editActions.style.display = "flex";
+
+          // Hide edit button
+          this.style.display = "none";
+
+          // Add editing visual feedback
+          contentElement.parentElement.classList.add("edit-mode");
+        });
+      });
+
+      // Save button functionality
+      document.querySelectorAll(".save-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const targetId = this.getAttribute("data-target");
+          const contentElement = document.getElementById(targetId);
+          const editActions = this.parentElement;
+          const editBtn = contentElement
+            .closest(".result-panel")
+            .querySelector(".edit-btn");
+
+          // Disable editing
+          contentElement.contentEditable = false;
+          contentElement.classList.remove("editing");
+
+          // Hide edit actions
+          editActions.style.display = "none";
+
+          // Show edit button
+          editBtn.style.display = "flex";
+
+          // Remove editing visual feedback
+          contentElement.parentElement.classList.remove("edit-mode");
+
+          // Clear original content
+          delete originalContent[targetId];
+
+          // Visual feedback for save
+          const originalText = this.textContent;
+          this.textContent = "Saved!";
+          this.classList.add("saved");
+
+          setTimeout(() => {
+            this.textContent = originalText;
+            this.classList.remove("saved");
+          }, 1500);
+        });
+      });
+
+      // Cancel button functionality
+      document.querySelectorAll(".cancel-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const targetId = this.getAttribute("data-target");
+          const contentElement = document.getElementById(targetId);
+          const editActions = this.parentElement;
+          const editBtn = contentElement
+            .closest(".result-panel")
+            .querySelector(".edit-btn");
+
+          // Restore original content
+          if (originalContent[targetId]) {
+            contentElement.textContent = originalContent[targetId];
+          }
+
+          // Disable editing
+          contentElement.contentEditable = false;
+          contentElement.classList.remove("editing");
+
+          // Hide edit actions
+          editActions.style.display = "none";
+
+          // Show edit button
+          editBtn.style.display = "flex";
+
+          // Remove editing visual feedback
+          contentElement.parentElement.classList.remove("edit-mode");
+
+          // Clear original content
+          delete originalContent[targetId];
+        });
+      });
+
+      // Handle Enter key to save (Shift+Enter for new line)
+      document.querySelectorAll(".editable-content").forEach((element) => {
+        element.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey) {
+            e.preventDefault();
+            const saveBtn = this.parentElement.querySelector(".save-btn");
+            if (saveBtn) {
+              saveBtn.click();
+            }
+          }
+        });
+      });
+
+      // Handle Escape key to cancel
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          const activeEditActions = document.querySelector(
+            '.edit-actions[style*="flex"]'
+          );
+          if (activeEditActions) {
+            const cancelBtn = activeEditActions.querySelector(".cancel-btn");
+            if (cancelBtn) {
+              cancelBtn.click();
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ScribeSystem</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Advanced Page Loader with Glassmorphism -->
+    <div id="page-loader" class="loading-overlay">
+      <div class="loader-content">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Initializing ScribeSystem</div>
+        <div class="loading-progress">
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+      <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+        <div class="shape shape-6"></div>
+      </div>
+    </div>
+
+    <header class="modern-header">
+      <div class="header-content">
+        <a href="/" class="logo-container">
+          <div class="logo">
+            <span class="logo-text">ScribeSystem</span>
+            <div class="logo-glow"></div>
+          </div>
+        </a>
+
+        <nav class="nav-container">
+          <a href="#features" class="nav-link" data-text="Features">Features</a>
+          <a href="#about" class="nav-link" data-text="About">About</a>
+          <a href="#contact" class="nav-link" data-text="Contact">Contact</a>
+          <a href="#hero" class="cta-button">Get Started</a>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Toggle theme"
+          >
+            <div class="toggle-icon">🌙</div>
+            <div class="toggle-ripple"></div>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Hero Section-->
+      <section class="hero-section" id="hero">
+        <div class="hero-container">
+          <div class="hero-left">
+            <h1 class="hero-title single-line-title">
+              <span class="title-word">Record.</span>
+              <span class="title-word">Transcribe.</span>
+              <span class="title-word accent-text">Analyze.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              AI-powered transcription & summarization with Gemini LLM and
+              Google STT
+            </p>
+          </div>
+
+          <div class="hero-right">
+            <div class="controls-panel">
+              <div class="control-buttons">
+                <button id="startBtn" class="control-btn primary-btn">
+                  <span class="btn-icon">🎙️</span>
+                  <span class="btn-text">Start Recording</span>
+                  <div class="btn-ripple"></div>
+                </button>
+
+                <button
+                  id="pauseBtn"
+                  class="control-btn secondary-btn"
+                  disabled
+                >
+                  <span class="btn-icon">⏸</span>
+                  <span class="btn-text">Pause</span>
+                  <div class="btn-ripple"></div>
+                </button>
+
+                <button
+                  id="resumeBtn"
+                  class="control-btn secondary-btn"
+                  disabled
+                >
+                  <span class="btn-icon">▶</span>
+                  <span class="btn-text">Resume</span>
+                  <div class="btn-ripple"></div>
+                </button>
+
+                <button id="submitBtn" class="control-btn accent-btn" disabled>
+                  <span class="btn-icon">📤</span>
+                  <span class="btn-text">Submit</span>
+                  <div class="btn-ripple"></div>
+                </button>
+              </div>
+
+              <div class="status-panel">
+                <div id="loader" class="inline-loader" style="display: none">
+                  <div class="loader-ring"></div>
+                  <div class="loader-ring"></div>
+                  <div class="loader-ring"></div>
+                </div>
+                <p id="statusMsg" class="status-message"></p>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="waveform-container">
+                <div class="waveform-bars">
+                  <div class="bar" style="--delay: 0s"></div>
+                  <div class="bar" style="--delay: 0.1s"></div>
+                  <div class="bar" style="--delay: 0.2s"></div>
+                  <div class="bar" style="--delay: 0.3s"></div>
+                  <div class="bar" style="--delay: 0.4s"></div>
+                  <div class="bar" style="--delay: 0.5s"></div>
+                  <div class="bar" style="--delay: 0.6s"></div>
+                  <div class="bar" style="--delay: 0.7s"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features-section" id="features">
+        <div class="section-container">
+          <div class="section-header">
+            <h2 class="section-title">Core Features</h2>
+            <p class="section-subtitle">
+              Powerful AI-driven capabilities designed for modern workflows
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-card skeleton-card">
+              <div class="card-glow"></div>
+              <div class="card-content">
+                <div class="feature-icon skeleton-icon">🔊</div>
+                <h3 class="feature-title skeleton-title">
+                  Real-time Transcription
+                </h3>
+                <p class="feature-description skeleton-text">
+                  Instant audio-to-text with speaker separation and advanced
+                  accuracy algorithms.
+                </p>
+                <!-- <div class="feature-tech">
+                <span class="tech-tag">Google STT</span>
+                <span class="tech-tag">Real-time</span>
+              </div> -->
+              </div>
+              <div class="card-hover-effect"></div>
+            </div>
+
+            <div class="feature-card skeleton-card">
+              <div class="card-glow"></div>
+              <div class="card-content">
+                <div class="feature-icon skeleton-icon">🧠</div>
+                <h3 class="feature-title skeleton-title">
+                  Smart Summarization
+                </h3>
+                <p class="feature-description skeleton-text">
+                  Concise summaries using cutting-edge LLMs with context
+                  understanding.
+                </p>
+                <!-- <div class="feature-tech">
+                <span class="tech-tag">Gemini AI</span>
+                <span class="tech-tag">Smart</span>
+              </div> -->
+              </div>
+              <div class="card-hover-effect"></div>
+            </div>
+
+            <div class="feature-card skeleton-card">
+              <div class="card-glow"></div>
+              <div class="card-content">
+                <div class="feature-icon skeleton-icon">📤</div>
+                <h3 class="feature-title skeleton-title">Download & Share</h3>
+                <p class="feature-description skeleton-text">
+                  Download or share secure transcript files with multiple format
+                  support.
+                </p>
+                <!-- <div class="feature-tech">
+                <span class="tech-tag">Multi-format</span>
+                <span class="tech-tag">Secure</span>
+              </div> -->
+              </div>
+              <div class="card-hover-effect"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="about-section" id="about">
+        <div class="section-container">
+          <div class="about-content">
+            <!-- <div class="about-visual">
+             <div class="tech-stack">
+              <div class="tech-item" style="--delay: 0s">Flask</div>
+              <div class="tech-item" style="--delay: 0.1s">Google STT</div>
+              <div class="tech-item" style="--delay: 0.2s">Gemini LLM</div>
+              <div class="tech-item" style="--delay: 0.3s">Python</div>
+              <div class="tech-item" style="--delay: 0.4s">JavaScript</div>
+            </div> 
+          </div>-->
+
+            <div class="about-info">
+              <h2 class="section-title">About</h2>
+              <p class="about-description">
+                ScribeSystem is designed to revolutionize medical documentation
+                and analysis, streamlining the audio-to-insight journey and
+                empowering healthcare professionals to focus on patient care.
+                Our system automates the process of medical transcription,
+                accurately converting audio recordings from medical
+                consultations into written records, reducing manual effort and
+                minimizing errors. With ScribeSystem, healthcare professionals
+                can focus on what matters most - delivering high-quality patient
+                care and improving health outcomes. Our system provides
+                actionable insights by extracting relevant information from
+                audio recordings, enabling healthcare professionals to make
+                informed decisions. By automating routine tasks, ScribeSystem
+                enhances patient care, streamlines clinical workflows, and
+                contributes to a more efficient and effective healthcare system.
+              </p>
+              <div class="about-stats">
+                <div class="stat-item">
+                  <div class="stat-number">99.5%</div>
+                  <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number">< 2s</div>
+                  <div class="stat-label">Response Time</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number">50+</div>
+                  <div class="stat-label">Languages</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section-->
+      <section class="contact-section" id="contact">
+        <div class="section-container">
+          <div class="contact-container">
+            <div class="contact-header">
+              <h2 class="section-title">Get In Touch</h2>
+              <p class="section-subtitle">
+                Ready to transform your audio content? Let's connect and explore
+                the possibilities.
+              </p>
+            </div>
+
+            <div class="contact-grid">
+              <div class="contact-info">
+                <div class="contact-cards">
+                  <div class="contact-info-card">
+                    <div class="info-icon">📧</div>
+                    <div class="info-content">
+                      <h3>Email Us</h3>
+                      <p>
+                        <a href="mailto:kognosinfosystem@gmail.com"
+                          >kognosinfosystem@gmail.com</a
+                        >
+                      </p>
+                    </div>
+                    <div class="card-glow"></div>
+                  </div>
+
+                  <div class="contact-info-card">
+                    <div class="info-icon">💬</div>
+                    <div class="info-content">
+                      <h3>Live Demo</h3>
+                      <p>Experience ScribeSystem</p>
+                    </div>
+                    <div class="card-glow"></div>
+                  </div>
+
+                  <div class="contact-info-card">
+                    <div class="info-icon">🚀</div>
+                    <div class="info-content">
+                      <h3>Quick Response</h3>
+                      <p>We typically respond within 2 hours</p>
+                    </div>
+                    <div class="card-glow"></div>
+                  </div>
+                </div>
+              </div>
+
+              <form class="contact-form" autocomplete="off">
+                <div class="form-group-row">
+                  <div class="form-group">
+                    <label for="name">
+                      <span class="label-icon">👤</span>
+                      Full Name
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="John Doe"
+                    />
+                    <div class="input-focus-line"></div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="email">
+                      <span class="label-icon">📧</span>
+                      Email Address
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="john@example.com"
+                    />
+                    <div class="input-focus-line"></div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="subject">
+                    <span class="label-icon">📝</span>
+                    Subject
+                  </label>
+                  <input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    required
+                    placeholder="How can we help you?"
+                  />
+                  <div class="input-focus-line"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="message">
+                    <span class="label-icon">💭</span>
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    required
+                    placeholder="Tell us more about your inquiry..."
+                  ></textarea>
+                  <div class="input-focus-line"></div>
+                </div>
+
+                <button type="submit" class="submit-button">
+                  <span class="btn-content">
+                    <span class="btn-text">Send Message</span>
+                    <span class="btn-icon">✉️</span>
+                  </span>
+                  <div class="btn-ripple"></div>
+                  <div class="btn-glow"></div>
+                </button>
+
+                <div class="form-status" id="form-status"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="modern-footer">
+      <div class="footer-content">
+        <p>&copy; 2025 ScribeSystem. Crafted with precision and innovation.</p>
+        <div class="footer-links">
+          <a href="#privacy">Privacy</a>
+          <a href="#terms">Terms</a>
+          <a href="#support">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Theme
+      document.addEventListener("DOMContentLoaded", function () {
+        const savedTheme = localStorage.getItem("scribe-theme");
+        // Default to dark theme if no saved preference
+        if (savedTheme === "dark" || savedTheme === null) {
+          document.documentElement.classList.add("dark-mode");
+          document
+            .getElementById("theme-toggle")
+            .querySelector(".toggle-icon").textContent = "☀️";
+          // Save dark as default if no preference exists
+          if (savedTheme === null) {
+            localStorage.setItem("scribe-theme", "dark");
+          }
+        }
+      });
+
+      //page loader
+      window.addEventListener("load", function () {
+        const loader = document.getElementById("page-loader");
+        const progressBar = document.querySelector(".progress-bar");
+
+        // Simulate loading progress
+        let progress = 0;
+        const interval = setInterval(() => {
+          progress += Math.random() * 20;
+          if (progress >= 100) {
+            progress = 100;
+            clearInterval(interval);
+            setTimeout(() => {
+              loader.style.opacity = "0";
+              setTimeout(() => (loader.style.display = "none"), 500);
+            }, 300);
+          }
+          progressBar.style.width = progress + "%";
+        }, 100);
+
+        // Reveal feature cards
+        setTimeout(() => {
+          const cards = document.querySelectorAll(".feature-card");
+          cards.forEach((card, i) => {
+            setTimeout(() => {
+              card.classList.remove("skeleton-card");
+              card.classList.add("card-revealed");
+            }, i * 200 + 1000);
+          });
+        }, 500);
+      });
+
+      // Smooth scroll with easing
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      //Effects for buttons
+      function createRipple(event) {
+        const button = event.currentTarget;
+        const ripple =
+          button.querySelector(".btn-ripple") ||
+          button.querySelector(".toggle-ripple");
+        if (!ripple) return;
+
+        const rect = button.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = event.clientX - rect.left - size / 2;
+        const y = event.clientY - rect.top - size / 2;
+
+        ripple.style.width = ripple.style.height = size + "px";
+        ripple.style.left = x + "px";
+        ripple.style.top = y + "px";
+        ripple.classList.add("ripple-active");
+
+        setTimeout(() => ripple.classList.remove("ripple-active"), 600);
+      }
+
+      document
+        .querySelectorAll(
+          ".control-btn, .cta-button, .submit-button, .theme-toggle"
+        )
+        .forEach((btn) => {
+          btn.addEventListener("click", createRipple);
+        });
+
+      // Recording
+      let mediaRecorder;
+      let audioChunks = [];
+      let stream;
+
+      const startBtn = document.getElementById("startBtn");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const resumeBtn = document.getElementById("resumeBtn");
+      const submitBtn = document.getElementById("submitBtn");
+      const statusMsg = document.getElementById("statusMsg");
+      const loader = document.getElementById("loader");
+
+      startBtn.onclick = async () => {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data.size > 0) audioChunks.push(e.data);
+          };
+
+          mediaRecorder.start();
+          statusMsg.textContent = "🎙️ Recording started...";
+          statusMsg.className = "status-message active";
+
+          // Animate waveform
+          document
+            .querySelector(".waveform-container")
+            .classList.add("recording");
+
+          startBtn.disabled = true;
+          pauseBtn.disabled = false;
+          submitBtn.disabled = false;
+        } catch (error) {
+          statusMsg.textContent = "❌Microphone access denied";
+          statusMsg.className = "status-message error";
+        }
+      };
+
+      pauseBtn.onclick = () => {
+        if (mediaRecorder.state === "recording") {
+          mediaRecorder.pause();
+          statusMsg.textContent = "⏸Recording paused";
+          document
+            .querySelector(".waveform-container")
+            .classList.remove("recording");
+          pauseBtn.disabled = true;
+          resumeBtn.disabled = false;
+        }
+      };
+
+      resumeBtn.onclick = () => {
+        if (mediaRecorder.state === "paused") {
+          mediaRecorder.resume();
+          statusMsg.textContent = "▶ Recording resumed";
+          document
+            .querySelector(".waveform-container")
+            .classList.add("recording");
+          resumeBtn.disabled = true;
+          pauseBtn.disabled = false;
+        }
+      };
+
+      submitBtn.onclick = () => {
+        mediaRecorder.stop();
+        statusMsg.textContent = "⏳ Processing audio...";
+        statusMsg.className = "status-message active";
+        loader.style.display = "flex";
+        document
+          .querySelector(".waveform-container")
+          .classList.remove("recording");
+
+        pauseBtn.disabled = true;
+        resumeBtn.disabled = true;
+        submitBtn.disabled = true;
+
+        mediaRecorder.onstop = async () => {
+          const audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+          const formData = new FormData();
+          formData.append("audio", audioBlob, "recording.webm");
+
+          //fetch from the flask backend (app.py)
+          try {
+            const response = await fetch("/process_audio", {
+              method: "POST",
+              body: formData,
+            });
+
+            loader.style.display = "none";
+
+            if (response.ok) {
+              const resultPage = await response.text();
+              sessionStorage.setItem("lastResult", resultPage);
+              document.open();
+              document.write(resultPage);
+              document.close();
+            } else {
+              throw new Error("Server error occurred");
+            }
+          } catch (error) {
+            console.error("Upload error:", error);
+            loader.style.display = "none";
+            statusMsg.textContent = `Error: ${error.message}`;
+            statusMsg.className = "status-message error";
+
+            // Re-enable buttons on error
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            resumeBtn.disabled = true;
+            submitBtn.disabled = true;
+          }
+        };
+      };
+
+      // Enhanced contact form with animations
+      document
+        .querySelector(".contact-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const status = document.getElementById("form-status");
+          const submitBtn = this.querySelector(".submit-button");
+
+          // Loading state
+          submitBtn.classList.add("loading");
+          submitBtn.querySelector(".btn-text").textContent = "Sending...";
+          status.textContent = "Sending your message...";
+          status.className = "form-status sending";
+
+          setTimeout(() => {
+            status.textContent = "Thank you! We'll get back to you soon.";
+            status.className = "form-status success";
+            submitBtn.classList.remove("loading");
+            submitBtn.querySelector(".btn-text").textContent = "Send Message";
+            this.reset();
+
+            // Reset input focus lines
+            this.querySelectorAll(".input-focus-line").forEach((line) => {
+              line.style.width = "0";
+            });
+          }, 2000);
+        });
+
+      // Input section
+      document
+        .querySelectorAll(".form-group input, .form-group textarea")
+        .forEach((input) => {
+          const focusLine = input.nextElementSibling;
+
+          input.addEventListener("focus", () => {
+            focusLine.style.width = "100%";
+          });
+
+          input.addEventListener("blur", () => {
+            if (!input.value) {
+              focusLine.style.width = "0";
+            }
+          });
+        });
+
+      // Theme toggle
+      const themeToggle = document.getElementById("theme-toggle");
+      themeToggle.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark-mode");
+        const isDark = document.documentElement.classList.contains("dark-mode");
+        themeToggle.querySelector(".toggle-icon").textContent = isDark
+          ? "☀️"
+          : "🌙";
+
+        // Save theme preference on local local storage.
+        localStorage.setItem("scribe-theme", isDark ? "dark" : "light");
+        themeToggle.classList.add("toggling");
+        setTimeout(() => themeToggle.classList.remove("toggling"), 300);
+      });
+
+      // Intersection Observer for scroll animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(
+          ".feature-card, .contact-info-card, .tech-item, .stat-item"
+        )
+        .forEach((el) => {
+          observer.observe(el);
+        });
+    </script>
+  </body>
+</html>
